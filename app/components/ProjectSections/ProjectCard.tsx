@@ -38,7 +38,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
     <div
       className={[
         "project-card",
-        "flex flex-col w-full h-[380px]",
+        "flex flex-col w-full h-[430px]",
         "rounded-[12px] overflow-hidden",
         "shadow-md hover:shadow-xl",
         "transition-shadow duration-300",
@@ -47,7 +47,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
       ].join(" ")}
     >
       {/* ── Image / video ─────────────────────────────────────────── */}
-      <div className="relative h-[220px] flex-shrink-0 overflow-hidden bg-gray-100">
+      <div className="relative h-[240px] flex-shrink-0 overflow-hidden bg-gray-100">
         {imageUrl ? (
           isVideo ? (
             <video
@@ -88,13 +88,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
 
       {/* ── Info bar ──────────────────────────────────────────────── */}
       <div className="flex-1 bg-[#F68620] px-4 pt-4 pb-4 flex flex-col items-center">
-        {/* Title — always 1 line */}
-        <h3 className="text-white font-bold text-[15px] sm:text-base text-center line-clamp-1 w-full leading-snug">
+        {/* Title — up to 2 lines */}
+        <h3 className="text-white font-bold text-base sm:text-lg text-center line-clamp-2 w-full leading-snug">
           {title}
         </h3>
 
         {/* Description — always reserves 2 lines of space */}
-        <p className="mt-2 text-white/85 text-xs sm:text-[13px] text-center line-clamp-2 w-full min-h-[2.5rem] leading-[1.25rem]">
+        <p className="mt-2 text-white text-sm text-center line-clamp-2 w-full min-h-[2.75rem] leading-[1.375rem]">
           {description ?? ""}
         </p>
 
@@ -102,7 +102,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
         <Link
           href={`/projects/${id}`}
           className="mt-auto bg-white text-[#1E1E1E] border border-white/30
-                     px-5 py-[7px] rounded-[8px] text-xs sm:text-sm font-semibold
+                     px-6 py-2 rounded-[8px] text-sm font-semibold
                      transition-all duration-200
                      hover:bg-[#1E1E1E] hover:text-white hover:border-[#1E1E1E]"
         >
@@ -116,8 +116,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) => {
 /* ── Skeleton ──────────────────────────────────────────────────────── */
 
 export const ProjectCardSkeleton: React.FC = () => (
-  <div className="project-card flex flex-col w-full h-[380px] rounded-[12px] overflow-hidden shadow-md">
-    <div className="h-[220px] flex-shrink-0 bg-gray-200 animate-pulse" />
+  <div className="project-card flex flex-col w-full h-[430px] rounded-[12px] overflow-hidden shadow-md">
+    <div className="h-[240px] flex-shrink-0 bg-gray-200 animate-pulse" />
     <div className="flex-1 bg-[#F68620]/20 px-4 pt-4 pb-4 flex flex-col items-center gap-2">
       <div className="h-5 w-3/4 bg-gray-200/60 rounded animate-pulse" />
       <div className="h-4 w-full bg-gray-200/40 rounded animate-pulse mt-1" />

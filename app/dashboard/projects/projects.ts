@@ -27,6 +27,7 @@ export interface Project {
   slug: string;
   published_at: string;
   featured: number;
+  sort_order?: number;
   category: Category;
   images: ProjectImage[];
 }

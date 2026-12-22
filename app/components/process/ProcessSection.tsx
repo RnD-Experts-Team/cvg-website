@@ -39,15 +39,15 @@ const ProcessSection: React.FC<Props> = ({ process = null }) => {
           {/* Process Steps */}
           <div
             ref={containerRef}
-            className="flex flex-wrap justify-center gap-3 sm:gap-4"
+            className="flex flex-wrap justify-center gap-4 sm:gap-6"
           >
             {steps.length === 0 ? (
               <div className="w-full text-center py-8 text-white">No steps available</div>
             ) : (
-              steps.map((step) => (
-                <div key={step.id} className="process-card w-full sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.75rem)] lg:w-[calc(25%-0.75rem)] xl:w-[calc(20%-0.8rem)]">
+              steps.map((step, i) => (
+                <div key={step.id} className="process-card w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] flex">
                   <StepCard
-                    stepId={step.id}
+                    stepId={i + 1}
                     title={step.title ?? ""}
                     description={step.description ?? ""}
                   />

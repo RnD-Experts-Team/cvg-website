@@ -35,7 +35,7 @@ const ChevronRight = () => (
 
 /* Cards visible at a time based on viewport width */
 function getVisible(vw: number, total: number): number {
-  if (vw >= 1280) return Math.min(total, 5);
+  if (vw >= 1280) return Math.min(total, 4);
   if (vw >= 1024) return Math.min(total, 3);
   if (vw >= 640)  return Math.min(total, 2);
   return 1;
@@ -147,21 +147,18 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   const arrowCls = [
     "absolute top-1/2 -translate-y-1/2 z-20",
-    "flex items-center justify-center w-11 h-11 rounded-full",
-    "bg-white dark:bg-white/10",
-    "border border-[#E0E0E0] dark:border-white/15",
-    "shadow-md",
-    "hover:bg-[#F68620] hover:border-[#F68620] hover:shadow-xl hover:scale-105",
-    "dark:hover:bg-[#F68620] dark:hover:border-[#F68620]",
+    "flex items-center justify-center w-12 h-12 rounded-full",
+    "bg-[#F68620] text-white border border-[#F68620]",
+    "shadow-lg",
+    "hover:bg-[#1E1E1E] hover:border-[#1E1E1E] hover:shadow-xl hover:scale-105",
+    "dark:hover:bg-white dark:hover:border-white dark:hover:text-[#1E1E1E]",
     "group transition-all duration-200 backdrop-blur-sm select-none",
-    "disabled:opacity-30 disabled:cursor-not-allowed",
-    "disabled:hover:bg-white disabled:hover:border-[#E0E0E0]",
-    "disabled:hover:shadow-md disabled:hover:scale-100",
-    "dark:disabled:hover:bg-white/10 dark:disabled:hover:border-white/15",
+    "disabled:bg-[#D5D5D5] disabled:border-[#D5D5D5] disabled:text-white/80 disabled:shadow-none",
+    "disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:bg-[#D5D5D5] disabled:hover:border-[#D5D5D5]",
+    "dark:disabled:bg-white/10 dark:disabled:border-white/10 dark:disabled:hover:bg-white/10 dark:disabled:hover:border-white/10 dark:disabled:hover:text-white/80",
   ].join(" ");
 
-  const iconCls =
-    "text-[#1E1E1E] dark:text-white group-hover:text-white transition-colors duration-200";
+  const iconCls = "transition-colors duration-200";
 
   const cardStyle: React.CSSProperties = showAll
     ? { flex: "1 1 0", minWidth: 0, maxWidth: "300px" }
@@ -207,15 +204,17 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
         <div
           ref={wrapperRef}
-          className="overflow-hidden py-6"
+          tabIndex={0}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Recent projects"
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") prev();
+            if (e.key === "ArrowRight") next();
+          }}
+          className="overflow-hidden py-6 px-1 -mx-1 outline-none focus-visible:ring-2 focus-visible:ring-[#F68620]/60 rounded-xl"
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
-          style={!showAll ? {
-            maskImage:
-              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%)",
-          } : undefined}
         >
           <div
             ref={trackRef}
@@ -244,19 +243,24 @@ const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
       {/* Pagination dots */}
       {!showAll && maxIdx > 0 && (
-        <div className="flex justify-center gap-2 mt-6">
+        <div className="flex flex-col items-center gap-3 mt-6">
+          <p className="text-sm font-medium text-[#555555] dark:text-white/60" aria-live="polite">
+            {index + 1}–{Math.min(count, index + visible)} of {count} projects
+          </p>
+        <div className="flex justify-center gap-2.5">
           {Array.from({ length: maxIdx + 1 }, (_, i) => (
             <button
               key={i}
               onClick={() => setIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`h-2 rounded-full transition-all duration-200 ${
+              className={`h-2.5 rounded-full transition-all duration-200 ${
                 i === index
-                  ? "w-6 bg-[#F68620]"
-                  : "w-2 bg-gray-400/50 hover:bg-gray-400"
+                  ? "w-8 bg-[#F68620]"
+                  : "w-2.5 bg-gray-400/60 hover:bg-gray-500"
               }`}
             />
           ))}
+        </div>
         </div>
       )}
     </section>

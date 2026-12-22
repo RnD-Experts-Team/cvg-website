@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import { MoreHorizontal, Star, Image as ImageIcon, Video, Pencil, Trash2 } from "lucide-react";
 
 import { ProjectsService } from "./projects.service";
+import ProjectOrderCard from "./ProjectOrderCard";
 import type { Project } from "./projects";
 
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
@@ -199,6 +200,13 @@ export default function ProjectsPage() {
       </Card>
 
       {/* ===================================== */}
+      {/* Home page order */}
+      {/* ===================================== */}
+      {!loading && (
+        <ProjectOrderCard projects={projects} onSaved={setProjects} />
+      )}
+
+      {/* ===================================== */}
       {/* Projects List */}
       {/* ===================================== */}
       <Card>
@@ -226,6 +234,7 @@ export default function ProjectsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-[50px] text-center">#</TableHead>
                   <TableHead className="w-[80px]">Preview</TableHead>
                   <TableHead>Title</TableHead>
                   <TableHead>Category</TableHead>
@@ -239,6 +248,7 @@ export default function ProjectsPage() {
               <TableBody>
                 {Array.from({ length: 5 }).map((_, idx) => (
                   <TableRow key={idx}>
+                    <TableCell><Skeleton className="h-4 w-6 mx-auto" /></TableCell>
                     <TableCell><Skeleton className="h-12 w-12 rounded" /></TableCell>
                     <TableCell><Skeleton className="h-4 w-40" /></TableCell>
                     <TableCell><Skeleton className="h-4 w-24" /></TableCell>
@@ -259,6 +269,7 @@ export default function ProjectsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-[50px] text-center">#</TableHead>
                   <TableHead className="w-[80px]">Preview</TableHead>
                   <TableHead>Title</TableHead>
                   <TableHead>Category</TableHead>
@@ -270,7 +281,7 @@ export default function ProjectsPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {projects.map((project) => {
+                {projects.map((project, rowIndex) => {
                   const firstMedia: any = project.images?.[0];
                   const firstUrl =
                     firstMedia?.url || firstMedia?.media?.url || "";
@@ -297,6 +308,9 @@ export default function ProjectsPage() {
 
                   return (
                     <TableRow key={project.id} className="hover:bg-muted/50">
+                      <TableCell className="text-center font-semibold text-muted-foreground">
+                        {rowIndex + 1}
+                      </TableCell>
                       <TableCell>
                         {firstUrl ? (
                           firstIsVideo ? (
