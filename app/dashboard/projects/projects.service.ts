@@ -40,6 +40,11 @@ export const ProjectsService = {
     );
   },
 
+  /** Save display order: `ids` is the full list of project ids, first = shown first on the home page */
+  reorderProjects(ids: number[]) {
+    return http.post<ApiResponse<Project[]>>("/admin/projects/reorder", { ids });
+  },
+
   deleteProject(id: number) {
     return http.delete<ApiResponse<{}>>(`/admin/projects/${id}`);
   },
